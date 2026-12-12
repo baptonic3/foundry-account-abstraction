@@ -23,9 +23,11 @@ contract HelperConfig is Script {
     /////////////////////////////////////*/
     uint256 constant ETH_SEPOLIA_CHAIN_ID = 11155111;
     uint256 constant ZKSYNC_SEPOLIA_CHAIN_ID = 300;
-    uint256 constant LOCAL_CHAIN_ID = 31337;
+    uint256 constant LOCAL_CHAIN_ID = 31337; // Anvil
     address constant BURNER_WALLET = 0x622E0C32071B2280Ab6c6E727Cd2f000E93e62c2;
-    address constant FOUNDRY_DEFAULT_WALLET = address(uint160(uint256(keccak256("foundry default caller")))); // 0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38;  @foundry-account-abstraction/lib/forge-std/src/Base.sol
+    // address constant FOUNDRY_DEFAULT_WALLET = address(uint160(uint256(keccak256("foundry default caller")))); // 0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38;  @foundry-account-abstraction/lib/forge-std/src/Base.sol
+    address constant ANVIL_DEFAULT_ACCOUNT = 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266;
+    // address public constant ANVIL_DEFAULT_KEY = 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80;
 
     /*/////////////////////////////////////
                 STATE VARIABLES
@@ -83,13 +85,18 @@ contract HelperConfig is Script {
         //TODO Deploy a mock EntryPoint contract...
         console2.log("Deploying mocks...");
 
-        vm.startBroadcast(FOUNDRY_DEFAULT_WALLET);
+        vm.startBroadcast(ANVIL_DEFAULT_ACCOUNT);
         EntryPoint entryPoint = new EntryPoint();
         vm.stopBroadcast();
 
+        localNetworkConfig = NetworkConfig({
+            entryPoint: address(entryPoint),
+            account: ANVIL_DEFAULT_ACCOUNT
+        });
+
         return NetworkConfig({
             entryPoint: address(entryPoint),
-            account: FOUNDRY_DEFAULT_WALLET
+            account: ANVIL_DEFAULT_ACCOUNT
         });
     }
 }
