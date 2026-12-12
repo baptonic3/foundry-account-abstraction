@@ -55,10 +55,10 @@ contract SendPackedUserOp is Script {
                 initCode: "",
                 callData: callData,
                 accountGasLimits: bytes32(
-                    (verificationGasLimit << 128) | callGasLimit
+                    (uint256(verificationGasLimit) << 128 | callGasLimit)
                 ), // Concatenate the two gas limits using bit manipulation
                 preVerificationGas: verificationGasLimit,
-                gasFees: bytes32((maxPriorityFeePerGas << 128) | maxFeePerGas),
+                gasFees: bytes32((uint256(maxPriorityFeePerGas) << 128) | maxFeePerGas),
                 paymasterAndData: "",
                 signature: ""
             });

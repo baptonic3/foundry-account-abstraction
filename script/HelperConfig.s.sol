@@ -45,11 +45,11 @@ contract HelperConfig is Script {
     /*/////////////////////////////////////
                 GETTERS
     /////////////////////////////////////*/
-    function getConfig() public view returns (NetworkConfig memory) {
+    function getConfig() public returns (NetworkConfig memory) {
         return getConfigByChainId(block.chainid);
     }
     
-    function getConfigByChainId(uint256 chainId) public view returns (NetworkConfig memory) {
+    function getConfigByChainId(uint256 chainId) public returns (NetworkConfig memory) {
         if (chainId == LOCAL_CHAIN_ID) {
             return getOrCreateAnvilEthConfig();
         } 
@@ -75,19 +75,20 @@ contract HelperConfig is Script {
         });
     }
 
-    function getOrCreateAnvilEthConfig() public view returns (NetworkConfig memory) {
+    function getOrCreateAnvilEthConfig() public returns (NetworkConfig memory) {
         if (localNetworkConfig.account != address(0)) {
             return localNetworkConfig;
         }
 
         //TODO Deploy a mock EntryPoint contract...
         console2.log("Deploying mocks...");
+
         vm.startBroadcast(FOUNDRY_DEFAULT_WALLET);
         EntryPoint entryPoint = new EntryPoint();
         vm.stopBroadcast();
 
         return NetworkConfig({
-            entryPoint: address(entrypoint),
+            entryPoint: address(entryPoint),
             account: FOUNDRY_DEFAULT_WALLET
         });
     }
